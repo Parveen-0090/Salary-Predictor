@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SalaryPredict Pro - Recruiter Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card-shadow { box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .input-focus:focus { box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1); }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="gradient-bg text-white py-6 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="bg-white bg-opacity-20 p-2 rounded-lg">
+                        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M8.433 7.418c.155-.103.346-.196.567-.267v1.698a2.305 2.305 0 01-.567-.267C8.07 8.34 8 8.114 8 8c0-.114.07-.34.433-.582zM11 12.849v-1.698c.22.071.412.164.567.267.364.243.433.468.433.582 0 .114-.07.34-.433.582a2.305 2.305 0 01-.567.267z"/>
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-13a1 1 0 10-2 0v.092a4.535 4.535 0 00-1.676.662C6.602 6.234 6 7.009 6 8c0 .99.602 1.765 1.324 2.246.48.32 1.054.545 1.676.662v1.941c-.391-.127-.68-.317-.843-.504a1 1 0 10-1.51 1.31c.562.649 1.413 1.076 2.353 1.253V15a1 1 0 102 0v-.092a4.535 4.535 0 001.676-.662C13.398 13.766 14 12.991 14 12c0-.99-.602-1.765-1.324-2.246A4.535 4.535 0 0011 9.092V7.151c.391.127.68.317.843.504a1 1 0 101.511-1.31c-.563-.649-1.413-1.076-2.354-1.253V5z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold">SalaryPredict Pro</h1>
+                        <p class="text-blue-100">Advanced Salary Intelligence Platform</p>
+                    </div>
+                </div>
+                <div class="text-right">
+                    <p class="text-blue-100">Welcome, Recruiter</p>
+                    <p class="text-sm text-blue-200">Dashboard Overview</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto px-4 py-8">
+        <!-- Navigation Tabs -->
+        <div class="mb-8">
+            <div class="border-b border-gray-200">
+                <nav class="-mb-px flex space-x-8">
+                    <button onclick="showTab('predict')" id="predict-tab" class="tab-button active border-b-2 border-blue-500 py-2 px-1 text-blue-600 font-medium">
+                        Salary Prediction
+                    </button>
+                    <button onclick="showTab('analysis')" id="analysis-tab" class="tab-button border-b-2 border-transparent py-2 px-1 text-gray-500 hover:text-gray-700 font-medium">
+                        Market Analysis
+                    </button>
+                    <button onclick="showTab('comparison')" id="comparison-tab" class="tab-button border-b-2 border-transparent py-2 px-1 text-gray-500 hover:text-gray-700 font-medium">
+                        Salary Comparison
+                    </button>
+                    <button onclick="showTab('insights')" id="insights-tab" class="tab-button border-b-2 border-transparent py-2 px-1 text-gray-500 hover:text-gray-700 font-medium">
+                        Insights & Trends
+                    </button>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Salary Prediction Tab -->
+        <div id="predict-content" class="tab-content">
+            <div class="grid lg:grid-cols-2 gap-8">
+                <!-- Prediction Form -->
+                <div class="bg-white rounded-xl card-shadow p-6">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-6">Salary Prediction Tool</h2>
+                    
+                    <form id="salaryForm" class="space-y-4">
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Job Title</label>
+                                <input type="text" id="jobTitle" class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus" placeholder="e.g., Software Engineer">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Experience (Years)</label>
+                                <input type="number" id="experience" class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus" placeholder="5">
+                            </div>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Location</label>
+                                <select id="location" class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus">
+                                    <option value="">Select Location</option>
+                                    <option value="san-francisco">San Francisco, CA</option>
+                                    <option value="new-york">New York, NY</option>
+                                    <option value="seattle">Seattle, WA</option>
+                                    <option value="austin">Austin, TX</option>
+                                    <option value="chicago">Chicago, IL</option>
+                                    <option value="boston">Boston, MA</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Education Level</label>
+                                <select id="education" class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus">
+                                    <option value="">Select Education</option>
+                                    <option value="bachelors">Bachelor's Degree</option>
+                                    <option value="masters">Master's Degree</option>
+                                    <option value="phd">PhD</option>
+                                    <option value="bootcamp">Bootcamp/Certificate</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Company Size</label>
+                                <select id="companySize" class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus">
+                                    <option value="">Select Size</option>
+                                    <option value="startup">Startup (1-50)</option>
+                                    <option value="small">Small (51-200)</option>
+                                    <option value="medium">Medium (201-1000)</option>
+                                    <option value="large">Large (1000+)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Industry</label>
+                                <select id="industry" class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus">
+                                    <option value="">Select Industry</option>
+                                    <option value="tech">Technology</option>
+                                    <option value="finance">Finance</option>
+                                    <option value="healthcare">Healthcare</option>
+                                    <option value="consulting">Consulting</option>
+                                    <option value="retail">Retail</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Previous Salary (Optional)</label>
+                            <input type="number" id="previousSalary" class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus" placeholder="80000">
+                        </div>
+
+                        <button type="submit" class="w-full bg-blue-600 text-white py-3 px-4 rounded-lg hover:bg-blue-700 transition duration-200 font-medium">
+                            Predict Salary Range
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Results Panel -->
+                <div class="bg-white rounded-xl card-shadow p-6">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-6">Prediction Results</h2>
+                    
+                    <div id="results" class="hidden">
+                        <div class="space-y-4">
+                            <div class="bg-gradient-to-r from-green-50 to-blue-50 p-4 rounded-lg">
+                                <h3 class="font-semibold text-gray-800 mb-2">Recommended Salary Range</h3>
+                                <div class="text-2xl font-bold text-blue-600" id="salaryRange">$85,000 - $120,000</div>
+                                <p class="text-sm text-gray-600 mt-1">Based on market data and role requirements</p>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="bg-gray-50 p-3 rounded-lg">
+                                    <p class="text-sm text-gray-600">Market Average</p>
+                                    <p class="text-lg font-semibold" id="marketAvg">$102,500</p>
+                                </div>
+                                <div class="bg-gray-50 p-3 rounded-lg">
+                                    <p class="text-sm text-gray-600">Confidence Level</p>
+                                    <p class="text-lg font-semibold text-green-600" id="confidence">87%</p>
+                                </div>
+                            </div>
+
+                            <div class="border-t pt-4">
+                                <h4 class="font-medium text-gray-800 mb-3">Salary Breakdown</h4>
+                                <div class="space-y-2">
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-600">Base Salary</span>
+                                        <span class="font-medium" id="baseSalary">$95,000</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-600">Estimated Bonus</span>
+                                        <span class="font-medium" id="bonus">$12,000</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-600">Stock Options</span>
+                                        <span class="font-medium" id="stock">$8,000</span>
+                                    </div>
+                                    <div class="border-t pt-2 flex justify-between font-semibold">
+                                        <span>Total Compensation</span>
+                                        <span id="totalComp">$115,000</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="placeholder" class="text-center py-12">
+                        <svg class="w-16 h-16 text-gray-300 mx-auto mb-4" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        <p class="text-gray-500">Fill out the form to get salary predictions</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Market Analysis Tab -->
+        <div id="analysis-content" class="tab-content hidden">
+            <div class="grid lg:grid-cols-3 gap-6 mb-8">
+                <div class="bg-white rounded-xl card-shadow p-6">
+                    <h3 class="font-semibold text-gray-800 mb-4">Market Trends</h3>
+                    <canvas id="trendChart" width="400" height="200"></canvas>
+                </div>
+                <div class="bg-white rounded-xl card-shadow p-6">
+                    <h3 class="font-semibold text-gray-800 mb-4">Top Paying Industries</h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-600">Technology</span>
+                            <span class="font-semibold text-green-600">$125K</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-600">Finance</span>
+                            <span class="font-semibold text-blue-600">$118K</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-600">Healthcare</span>
+                            <span class="font-semibold text-purple-600">$95K</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-600">Consulting</span>
+                            <span class="font-semibold text-orange-600">$92K</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl card-shadow p-6">
+                    <h3 class="font-semibold text-gray-800 mb-4">Location Impact</h3>
+                    <canvas id="locationChart" width="400" height="200"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Salary Comparison Tab -->
+        <div id="comparison-content" class="tab-content hidden">
+            <div class="bg-white rounded-xl card-shadow p-6">
+                <h2 class="text-xl font-semibold text-gray-800 mb-6">Salary Comparison Tool</h2>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="font-medium text-gray-800 mb-4">Current Employee</h3>
+                        <div class="space-y-3">
+                            <input type="text" placeholder="Current Job Title" class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                            <input type="number" placeholder="Current Salary" class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                            <input type="number" placeholder="Years of Experience" class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h3 class="font-medium text-gray-800 mb-4">Market Comparison</h3>
+                        <div class="space-y-3">
+                            <input type="text" placeholder="Target Job Title" class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                            <select class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                                <option>Select Location</option>
+                                <option>San Francisco, CA</option>
+                                <option>New York, NY</option>
+                                <option>Seattle, WA</option>
+                            </select>
+                            <select class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                                <option>Select Industry</option>
+                                <option>Technology</option>
+                                <option>Finance</option>
+                                <option>Healthcare</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <button onclick="runComparison()" class="mt-6 bg-blue-600 text-white py-2 px-6 rounded-lg hover:bg-blue-700 transition duration-200">
+                    Compare Salaries
+                </button>
+                
+                <div id="comparisonResults" class="mt-8 hidden">
+                    <div class="bg-gradient-to-r from-blue-50 to-purple-50 p-6 rounded-lg">
+                        <h4 class="font-semibold text-gray-800 mb-4">Comparison Results</h4>
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="text-center">
+                                <p class="text-sm text-gray-600">Current Salary</p>
+                                <p class="text-2xl font-bold text-gray-800">$85,000</p>
+                            </div>
+                            <div class="text-center">
+                                <p class="text-sm text-gray-600">Market Average</p>
+                                <p class="text-2xl font-bold text-blue-600">$102,500</p>
+                            </div>
+                            <div class="text-center">
+                                <p class="text-sm text-gray-600">Difference</p>
+                                <p class="text-2xl font-bold text-green-600">+$17,500</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Insights Tab -->
+        <div id="insights-content" class="tab-content hidden">
+            <div class="grid lg:grid-cols-2 gap-6">
+                <div class="bg-white rounded-xl card-shadow p-6">
+                    <h3 class="font-semibold text-gray-800 mb-4">Key Insights</h3>
+                    <div class="space-y-4">
+                        <div class="border-l-4 border-blue-500 pl-4">
+                            <h4 class="font-medium text-gray-800">Remote Work Impact</h4>
+                            <p class="text-sm text-gray-600">Remote positions show 15% higher salary ranges on average</p>
+                        </div>
+                        <div class="border-l-4 border-green-500 pl-4">
+                            <h4 class="font-medium text-gray-800">Skills Premium</h4>
+                            <p class="text-sm text-gray-600">AI/ML skills command 25% salary premium in tech roles</p>
+                        </div>
+                        <div class="border-l-4 border-purple-500 pl-4">
+                            <h4 class="font-medium text-gray-800">Experience Curve</h4>
+                            <p class="text-sm text-gray-600">Salary growth accelerates significantly after 5 years experience</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl card-shadow p-6">
+                    <h3 class="font-semibold text-gray-800 mb-4">Recruitment Recommendations</h3>
+                    <div class="space-y-3">
+                        <div class="bg-yellow-50 p-3 rounded-lg">
+                            <p class="text-sm font-medium text-yellow-800">💡 Competitive Positioning</p>
+                            <p class="text-xs text-yellow-700">Consider offering 10-15% above market rate for top talent</p>
+                        </div>
+                        <div class="bg-blue-50 p-3 rounded-lg">
+                            <p class="text-sm font-medium text-blue-800">📊 Negotiation Range</p>
+                            <p class="text-xs text-blue-700">Keep 20% buffer above initial offer for negotiations</p>
+                        </div>
+                        <div class="bg-green-50 p-3 rounded-lg">
+                            <p class="text-sm font-medium text-green-800">🎯 Total Compensation</p>
+                            <p class="text-xs text-green-700">Include benefits value when presenting offers</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab functionality
+        function showTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.tab-button').forEach(button => {
+                button.classList.remove('active', 'border-blue-500', 'text-blue-600');
+                button.classList.add('border-transparent', 'text-gray-500');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabName + '-content').classList.remove('hidden');
+            
+            // Add active class to selected tab
+            const activeTab = document.getElementById(tabName + '-tab');
+            activeTab.classList.add('active', 'border-blue-500', 'text-blue-600');
+            activeTab.classList.remove('border-transparent', 'text-gray-500');
+            
+            // Initialize charts when analysis tab is shown
+            if (tabName === 'analysis') {
+                setTimeout(initCharts, 100);
+            }
+        }
+
+        // Salary prediction functionality
+        document.getElementById('salaryForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const jobTitle = document.getElementById('jobTitle').value;
+            const experience = parseInt(document.getElementById('experience').value) || 0;
+            const location = document.getElementById('location').value;
+            const education = document.getElementById('education').value;
+            const companySize = document.getElementById('companySize').value;
+            const industry = document.getElementById('industry').value;
+            const previousSalary = parseInt(document.getElementById('previousSalary').value) || 0;
+            
+            if (!jobTitle || !location || !education) {
+                alert('Please fill in all required fields');
+                return;
+            }
+            
+            // Simulate salary calculation
+            let baseSalary = 60000;
+            
+            // Experience multiplier
+            baseSalary += experience * 5000;
+            
+            // Location adjustment
+            const locationMultipliers = {
+                'san-francisco': 1.4,
+                'new-york': 1.3,
+                'seattle': 1.25,
+                'boston': 1.2,
+                'austin': 1.1,
+                'chicago': 1.05
+            };
+            baseSalary *= locationMultipliers[location] || 1;
+            
+            // Education bonus
+            const educationBonus = {
+                'bachelors': 1,
+                'masters': 1.15,
+                'phd': 1.25,
+                'bootcamp': 0.95
+            };
+            baseSalary *= educationBonus[education] || 1;
+            
+            // Industry adjustment
+            const industryMultipliers = {
+                'tech': 1.2,
+                'finance': 1.15,
+                'healthcare': 1.05,
+                'consulting': 1.1,
+                'retail': 0.9
+            };
+            baseSalary *= industryMultipliers[industry] || 1;
+            
+            // Company size adjustment
+            const sizeMultipliers = {
+                'startup': 0.9,
+                'small': 0.95,
+                'medium': 1,
+                'large': 1.1
+            };
+            baseSalary *= sizeMultipliers[companySize] || 1;
+            
+            const minSalary = Math.round(baseSalary * 0.85);
+            const maxSalary = Math.round(baseSalary * 1.15);
+            const avgSalary = Math.round((minSalary + maxSalary) / 2);
+            const bonus = Math.round(avgSalary * 0.12);
+            const stock = Math.round(avgSalary * 0.08);
+            const totalComp = avgSalary + bonus + stock;
+            
+            // Update results
+            document.getElementById('salaryRange').textContent = `$${minSalary.toLocaleString()} - $${maxSalary.toLocaleString()}`;
+            document.getElementById('marketAvg').textContent = `$${avgSalary.toLocaleString()}`;
+            document.getElementById('confidence').textContent = `${Math.floor(Math.random() * 15) + 80}%`;
+            document.getElementById('baseSalary').textContent = `$${avgSalary.toLocaleString()}`;
+            document.getElementById('bonus').textContent = `$${bonus.toLocaleString()}`;
+            document.getElementById('stock').textContent = `$${stock.toLocaleString()}`;
+            document.getElementById('totalComp').textContent = `$${totalComp.toLocaleString()}`;
+            
+            // Show results
+            document.getElementById('placeholder').classList.add('hidden');
+            document.getElementById('results').classList.remove('hidden');
+        });
+
+        // Comparison functionality
+        function runComparison() {
+            document.getElementById('comparisonResults').classList.remove('hidden');
+        }
+
+        // Initialize charts
+        function initCharts() {
+            // Trend Chart
+            const trendCtx = document.getElementById('trendChart');
+            if (trendCtx && !trendCtx.chart) {
+                trendCtx.chart = new Chart(trendCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['2020', '2021', '2022', '2023', '2024'],
+                        datasets: [{
+                            label: 'Average Salary',
+                            data: [85000, 89000, 95000, 102000, 108000],
+                            borderColor: '#3B82F6',
+                            backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                            tension: 0.4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: false
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: false,
+                                ticks: {
+                                    callback: function(value) {
+                                        return '$' + (value/1000) + 'K';
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Location Chart
+            const locationCtx = document.getElementById('locationChart');
+            if (locationCtx && !locationCtx.chart) {
+                locationCtx.chart = new Chart(locationCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['SF Bay Area', 'NYC', 'Seattle', 'Austin', 'Other'],
+                        datasets: [{
+                            data: [35, 25, 15, 12, 13],
+                            backgroundColor: [
+                                '#3B82F6',
+                                '#8B5CF6',
+                                '#10B981',
+                                '#F59E0B',
+                                '#EF4444'
+                            ]
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: {
+                                    boxWidth: 12,
+                                    font: {
+                                        size: 10
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96942028d1e5a830',t:'MTc1NDIwNjM5NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
